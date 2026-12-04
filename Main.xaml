@@ -97,8 +97,18 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="750.9999999999999,2200.3333333333335" sap2010:WorkflowViewState.IdRef="Sequence_3">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="747,2825.3333333333335" sap2010:WorkflowViewState.IdRef="Sequence_3">
     <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="isNewInvoice">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Boolean" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="scg:HashSet(x:String)" Name="SeenIInvoiceID">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="scg:HashSet(x:String)" ExpressionText="New System.Collections.Generic.HashSet(of String) (System.StringComparer.OrdinalIgnoreCase)" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="x:String" Name="InvoiceStatus">
         <Variable.Default>
           <Literal x:TypeArguments="x:String" Value="" />
@@ -112,8 +122,8 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="524,123.33333333333333" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;InvoiceFlow RPA initialized successfully!&quot;]" />
-    <ui:ReadRange AddHeaders="True" DataTable="[dtInvoices]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="524,228" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1:C11" SheetName="Invoices" WorkbookPath="Invoices.xlsx">
+    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="560,123.33333333333333" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;InvoiceFlow RPA initialized successfully!&quot;]" />
+    <ui:ReadRange AddHeaders="True" DataTable="[dtInvoices]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="560,228" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1:C11" SheetName="Invoices" WorkbookPath="Invoices.xlsx">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -121,29 +131,29 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ReadRange>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="524,175.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Invoices loaded Successfully:  &quot; &amp; dtInvoices.Rows.Count.ToString()]" />
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtInvoices]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="524,1650.3333333333333" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="560,175.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Invoices loaded Successfully:  &quot; &amp; dtInvoices.Rows.Count.ToString()]" />
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtInvoices]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="560,2275.3333333333335" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,1476.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,2101.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_8">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,175.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Invoice: &quot; &amp; CurrentRow(&quot;InvoiceID&quot;).ToString() &amp; &quot;| Supplier:  &quot; &amp; CurrentRow(&quot;Supplier&quot;).ToString() &amp;&quot;| Amount: &quot; &amp; CurrentRow(&quot;Amount&quot;).ToString()]" />
-            <If Condition="[String.IsNullOrWhiteSpace(CurrentRow(&quot;InvoiceID&quot;).ToString()) OrElse String.IsNullOrWhiteSpace(CurrentRow(&quot;Supplier&quot;).ToString()) OrElse Not Decimal.TryParse(CurrentRow(&quot;Amount&quot;).ToString(), Nothing) OrElse Decimal.Parse(CurrentRow(&quot;Amount&quot;).ToString()) &lt;= 0]" sap:VirtualizedContainerService.HintSize="488,1074.3333333333333" sap2010:WorkflowViewState.IdRef="If_5">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="524,175.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Invoice: &quot; &amp; CurrentRow(&quot;InvoiceID&quot;).ToString() &amp; &quot;| Supplier:  &quot; &amp; CurrentRow(&quot;Supplier&quot;).ToString() &amp;&quot;| Amount: &quot; &amp; CurrentRow(&quot;Amount&quot;).ToString()]" />
+            <If Condition="[String.IsNullOrWhiteSpace(CurrentRow(&quot;InvoiceID&quot;).ToString()) OrElse String.IsNullOrWhiteSpace(CurrentRow(&quot;Supplier&quot;).ToString()) OrElse Not Decimal.TryParse(CurrentRow(&quot;Amount&quot;).ToString(), Nothing) OrElse Decimal.Parse(CurrentRow(&quot;Amount&quot;).ToString()) &lt;= 0]" DisplayName="If _  Validate Invoice fields" sap:VirtualizedContainerService.HintSize="524,1699.3333333333333" sap2010:WorkflowViewState.IdRef="If_5">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,226.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                <Sequence DisplayName="Then_Invalid fields" sap:VirtualizedContainerService.HintSize="522,226.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_9">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign sap:VirtualizedContainerService.HintSize="452,166.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_1">
+                  <Assign sap:VirtualizedContainerService.HintSize="488,166.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_1">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:String">[InvoiceStatus]</OutArgument>
                     </Assign.To>
@@ -154,54 +164,91 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,676" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <Sequence DisplayName="Else_ Valid fields" sap:VirtualizedContainerService.HintSize="522,1301" sap2010:WorkflowViewState.IdRef="Sequence_10">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <If Condition="[Decimal.parse(CurrentRow(&quot;Amount&quot;).ToString()) &gt; CDec( ApprovalThreshold)]" sap:VirtualizedContainerService.HintSize="452,616" sap2010:WorkflowViewState.IdRef="If_6">
+                  <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="488,175.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_7">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[isNewInvoice]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">[SeenIInvoiceID.Add(CurrentRow("InvoiceID").ToString().Trim())]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[Not isNewInvoice]" DisplayName="if _ Check Duplicate Invoice" sap:VirtualizedContainerService.HintSize="488,1065.3333333333333" sap2010:WorkflowViewState.IdRef="If_8">
                     <If.Then>
-                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                      <Sequence DisplayName="Then_Duplicate" sap:VirtualizedContainerService.HintSize="486,226.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_16">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Assign sap:VirtualizedContainerService.HintSize="416,166.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_2">
+                        <Assign sap:VirtualizedContainerService.HintSize="452,166.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_6">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:String">[InvoiceStatus]</OutArgument>
                           </Assign.To>
                           <Assign.Value>
-                            <InArgument x:TypeArguments="x:String">["Approval Required"]</InArgument>
+                            <InArgument x:TypeArguments="x:String">["Rejected"]</InArgument>
                           </Assign.Value>
                         </Assign>
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                      <Sequence DisplayName="Else_Unique Invoice" sap:VirtualizedContainerService.HintSize="486,676" sap2010:WorkflowViewState.IdRef="Sequence_15">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Assign sap:VirtualizedContainerService.HintSize="416,166.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_3">
-                          <Assign.To>
-                            <OutArgument x:TypeArguments="x:String">[InvoiceStatus]</OutArgument>
-                          </Assign.To>
-                          <Assign.Value>
-                            <InArgument x:TypeArguments="x:String">["Validated"]</InArgument>
-                          </Assign.Value>
-                        </Assign>
+                        <If Condition="[Decimal.parse(CurrentRow(&quot;Amount&quot;).ToString()) &gt; CDec( ApprovalThreshold)]" DisplayName="If_Check Approval Threshold" sap:VirtualizedContainerService.HintSize="452,616" sap2010:WorkflowViewState.IdRef="If_9">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign sap:VirtualizedContainerService.HintSize="416,166.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_8">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[InvoiceStatus]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">["Approval Required"]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign sap:VirtualizedContainerService.HintSize="416,166.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_9">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[InvoiceStatus]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">["Validated"]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </If.Else>
+                        </If>
                       </Sequence>
                     </If.Else>
                   </If>
                 </Sequence>
               </If.Else>
             </If>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,166.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[CurrentRow(&quot;InvoiceID&quot;).ToString() &amp; &quot; | Status: &quot; &amp; InvoiceStatus]" />
+            <ui:LogMessage DisplayName="Log Message_Final Classification" sap:VirtualizedContainerService.HintSize="524,166.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[CurrentRow(&quot;InvoiceID&quot;).ToString() &amp; &quot; | Status: &quot; &amp; InvoiceStatus]" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachRow.Body>
