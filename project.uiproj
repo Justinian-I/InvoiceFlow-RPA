@@ -1,0 +1,6 @@
+{
+  "Name": "InvoiceFlow-RPA",
+  "ProjectType": "Process",
+  "Description": "Automated invoice validation, duplicate detection, approval classification and Excel reporting using UiPath.",
+  "MainFile": "Main.xaml"
+}
