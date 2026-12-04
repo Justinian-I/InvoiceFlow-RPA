@@ -95,9 +95,12 @@
       <AssemblyReference>NPOI.Core</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="747,3605.333333333334" sap2010:WorkflowViewState.IdRef="Sequence_3">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="857,4856.666666666667" sap2010:WorkflowViewState.IdRef="Sequence_3">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="InvoiceReason">
         <Variable.Default>
@@ -121,6 +124,11 @@
       </Variable>
       <Variable x:TypeArguments="sd:DataTable" Name="dtInvoices" />
       <Variable x:TypeArguments="x:Double" Default="10000" Name="ApprovalThreshold" />
+      <Variable x:TypeArguments="x:String" Name="ReportPath">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Output\Invoice_Report_&quot; &amp;  Now.ToString(&quot;yyyyMMdd_HHmmss_fff&quot;) &amp; &quot;.xlsx&quot;" />
+        </Variable.Default>
+      </Variable>
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -137,13 +145,27 @@
       </sap:WorkflowViewStateService.ViewState>
     </ui:ReadRange>
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="560,175.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Invoices loaded Successfully:  &quot; &amp; dtInvoices.Rows.Count.ToString()]" />
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtInvoices]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="560,3055.3333333333335" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:AddDataColumn x:TypeArguments="x:String" Column="{x:Null}" MaxLength="{x:Null}" AllowDBNull="True" AutoIncrement="False" ColumnName="Status" DataTable="[dtInvoices]" DisplayName="Add Data Column-Status" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" Unique="False">
+      <ui:AddDataColumn.DefaultValue>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </ui:AddDataColumn.DefaultValue>
+    </ui:AddDataColumn>
+    <ui:AddDataColumn x:TypeArguments="x:String" Column="{x:Null}" MaxLength="{x:Null}" AllowDBNull="True" AutoIncrement="False" ColumnName="Reason" DataTable="[dtInvoices]" DisplayName="Add Data Column-Reason" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_4" Unique="False">
+      <ui:AddDataColumn.DefaultValue>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </ui:AddDataColumn.DefaultValue>
+    </ui:AddDataColumn>
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtInvoices]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="560,3415.6666666666665" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,2881.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,3233" sap2010:WorkflowViewState.IdRef="Sequence_8">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -298,10 +320,28 @@
                 </Sequence>
               </If.Else>
             </If>
+            <Assign sap:VirtualizedContainerService.HintSize="524,175.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_15">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Object">[InvoiceStatus]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="524,175.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_14">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Object">[CurrentRow("Reason")]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Object">[InvoiceReason]</InArgument>
+              </Assign.Value>
+            </Assign>
             <ui:LogMessage DisplayName="Log Message_Final Classification" sap:VirtualizedContainerService.HintSize="524,166.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[CurrentRow(&quot;InvoiceID&quot;).ToString() &amp; &quot; | Status: &quot; &amp; InvoiceStatus &amp; &quot;| Reason: &quot; &amp; InvoiceReason]" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachRow.Body>
     </ui:ForEachRow>
+    <ui:WriteRange DataTable="[dtInvoices]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="560,280.3333333333333" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="All Invoices" StartingCell="A1" WorkbookPath="[ReportPath]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="560,166.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Invoice report generated successfully:  &quot; &amp; ReportPath]" />
   </Sequence>
 </Activity>
