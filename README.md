@@ -22,6 +22,14 @@ Finance teams often need to review invoice records for missing information, inva
 - Automated Excel formatting, column and row sizing, and two charts: invoice classification (doughnut) and financial comparison (column).
 - Execution logging and incremental Git version control.
 
+## Project Demonstration
+### Automated Excel Dashboard
+![InvoiceFlow RPA Dashboard](Summary_Dashboard.png)
+
+Automatically generated execution summary with invoice
+classification, LINQ financial aggregation, financial
+statistics and Excel charts.
+
 ## Workflow architecture
 
 ```mermaid
