@@ -98,10 +98,52 @@
       <AssemblyReference>System.CodeDom</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="855,6460.333333333333" sap2010:WorkflowViewState.IdRef="Sequence_3">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="843,9831.333333333334" sap2010:WorkflowViewState.IdRef="Sequence_3">
     <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtSummary" />
+      <Variable x:TypeArguments="x:Decimal" Name="validationPassRate">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Decimal" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Decimal" Name="rejectionRate">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Decimal" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Decimal" Name="approvalAmount">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Decimal" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Decimal" Default="[0]" Name="validatedAmount" />
+      <Variable x:TypeArguments="x:Int32" Name="rejectedCount">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Int32" Name="approvalCount">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Int32" Name="validatedCount">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Int32" Name="totalInvoices">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="sd:DataTable" Name="dtRejected" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtApproval" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtvalidated" />
@@ -406,6 +448,107 @@
     <ui:WriteRange DataTable="[dtvalidated]" DisplayName="Write Range Workbook-Export Validated" sap:VirtualizedContainerService.HintSize="560,280.3333333333333" sap2010:WorkflowViewState.IdRef="WriteRange_3" SheetName="Validated" StartingCell="A1" WorkbookPath="[ReportPath]" />
     <ui:WriteRange DataTable="[dtApproval]" DisplayName="Write Range Workbook-Export Approvals" sap:VirtualizedContainerService.HintSize="560,280.3333333333333" sap2010:WorkflowViewState.IdRef="WriteRange_4" SheetName="Approval Required" StartingCell="A1" WorkbookPath="[ReportPath]" />
     <ui:WriteRange DataTable="[dtRejected]" DisplayName="Write Range Workbook-Export Rejected" sap:VirtualizedContainerService.HintSize="560,280.3333333333333" sap2010:WorkflowViewState.IdRef="WriteRange_5" SheetName="Rejected" StartingCell="A1" WorkbookPath="[ReportPath]" />
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="560,166.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Invoice reports generated successfully:  &quot; &amp; ReportPath]" />
+    <ui:MultipleAssign DisplayName="Multiple Assign-Calculate Invoice counts" sap:VirtualizedContainerService.HintSize="560,242.33333333333334" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[totalInvoices]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[dtInvoices.Rows.Count]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[validatedCount]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[dtvalidated.Rows.Count]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[approvalCount]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[dtApproval.Rows.Count]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Int32">[rejectedCount]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Int32">[dtRejected.Rows.Count]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <ui:MultipleAssign DisplayName="Multiple Assign-Calculate financial totals - LINQ" sap:VirtualizedContainerService.HintSize="560,180.33333333333334" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Decimal">[validatedAmount]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Decimal">[dtvalidated. AsEnumerable().Sum(Function(row) Decimal. Parse(row("Amount"). ToString()))]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Decimal">[approvalAmount]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Decimal">[dtApproval. AsEnumerable. Sum(Function (row) Decimal.Parse(row("Amount").ToString()))]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <ui:MultipleAssign DisplayName="Multiple Assign-Precentage Calculations" sap:VirtualizedContainerService.HintSize="560,180.33333333333334" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Decimal">[rejectionRate]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Decimal" xml:space="preserve">[If ( totalInvoices &gt; 0,
+				 CDec(rejectedCount)/ totalInvoices * 100D, 
+				 0D
+				)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_8">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Decimal">[validationPassRate]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Decimal" xml:space="preserve">[If ( totalInvoices &gt; 0,
+			CDec( validatedCount + approvalCount) / totalInvoices * 100D, 
+			0D
+)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="560,175.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Execution Summary:&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Total invoices: &quot; &amp; totalInvoices.ToString() &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Validated: &quot; &amp; validatedCount.ToString() &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Approval Required: &quot; &amp; approvalCount.ToString() &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Rejected: &quot; &amp; rejectedCount.ToString() &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Validated Amount: &quot; &amp; validatedAmount.ToString() &amp; &quot; TRY&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Approval Amount: &quot; &amp; approvalAmount.ToString() &amp; &quot; TRY&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Rejection Rate: &quot; &amp; rejectionRate.ToString(&quot;0.00&quot;) &amp; &quot;%&quot; &amp; Environment.NewLine &amp;&#xD;&#xA;&quot;Validation Pass Rate: &quot; &amp; validationPassRate.ToString(&quot;0.00&quot;) &amp; &quot;%&quot;]" />
+    <ui:BuildDataTable DataTable="[dtSummary]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="560,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Metric&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xD;&#xA;                  &lt;xs:simpleType&gt;&#xD;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xD;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xD;&#xA;                    &lt;/xs:restriction&gt;&#xD;&#xA;                  &lt;/xs:simpleType&gt;&#xD;&#xA;                &lt;/xs:element&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Value&quot; msdata:Caption=&quot;&quot; type=&quot;xs:decimal&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Unit&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;&lt;/NewDataSet&gt;" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[new Object() {&quot;Total Invoices&quot;, CDec( totalInvoices), &quot;Records&quot;}]" DataTable="[dtSummary]" DisplayName="Total Invoices" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Validated&quot;, CDec(validatedCount), &quot;Records&quot;}]" DataTable="[dtSummary]" DisplayName="Validated count" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Approval Required&quot;, CDec(approvalCount), &quot;Records&quot;}]" DataTable="[dtSummary]" DisplayName="Approval count" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Rejected&quot;, CDec(rejectedCount), &quot;Records&quot;}]" DataTable="[dtSummary]" DisplayName="Rejected count" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_4" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Validated Amount&quot;, validatedAmount, &quot;TRY&quot;}]" DataTable="[dtSummary]" DisplayName="Validated amount" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_5" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Approval Amount&quot;, approvalAmount, &quot;TRY&quot;}]" DataTable="[dtSummary]" DisplayName="Approval amount" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_6" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Combined Valid Amount&quot;, validatedAmount + approvalAmount, &quot;TRY&quot;}]" DataTable="[dtSummary]" DisplayName="Combined amount" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_7" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Rejection Rate&quot;, rejectionRate, &quot;%&quot;}]" DataTable="[dtSummary]" DisplayName="Rejection rate" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_8" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Validation Pass Rate&quot;, validationPassRate, &quot;%&quot;}]" DataTable="[dtSummary]" DisplayName="Validation pass rate" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_9" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Approval Threshold&quot;, CDec(ApprovalThreshold), &quot;TRY&quot;}]" DataTable="[dtSummary]" DisplayName="Approval threshold" sap:VirtualizedContainerService.HintSize="560,222" sap2010:WorkflowViewState.IdRef="AddDataRow_10" />
+    <ui:WriteRange DataTable="[dtSummary]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="560,280.3333333333333" sap2010:WorkflowViewState.IdRef="WriteRange_6" SheetName="Summary" StartingCell="A1" WorkbookPath="[ReportPath]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="560,166.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Invoice report generated successfully:  &quot; &amp; ReportPath]" />
   </Sequence>
 </Activity>
